@@ -50,5 +50,6 @@ class TargetFacadeImplTest extends Specification {
         where:
         scenario | id  | rpcResult || expected
         "Ok"     | 1   | true      || true
+        // Add more test cases as needed (include happy path, edge cases, error handling, and state transitions)
     }
 }

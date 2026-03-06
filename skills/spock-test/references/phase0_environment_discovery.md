@@ -50,7 +50,7 @@ You must scan the project, generate a draft, and **ASK THE USER TO CONFIRM**.
     - Look for utilities: `helper`, `util`.
 
 #### Step E: Generate & Confirm (CRITICAL)
-1. Read template: [`@/assets/test-guide-template.md`](../assets/test-guide-template.md)
+1. Read template: [`@/assets/test_guide_template.md`](../assets/test_guide_template.md)
 2. Fill in the detected values.
 3. Save as `test-guide.md`.
 4. **STOP and ASK**:

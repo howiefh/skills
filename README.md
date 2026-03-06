@@ -41,10 +41,10 @@ skills/
 
 ### 1. tech-design-writer (技术设计文档生成)
 
-**功能**: 将原始需求（Markdown 或 JoySpace）转换为标准化的技术设计文档。
+**功能**: 将原始需求（Markdown 或 URL转换为标准化的技术设计文档。
 
 **工作流程**:
-1. 需求收集（处理 JoySpace URL 或本地文件）
+1. 需求收集（处理 URL 或本地文件）
 2. 深度分析与上下文理解（分析代码库、检查 openspec 规范）
 3. 交互式澄清（识别模糊点并与用户确认）
 4. 文档生成（背景、用例、流程图、数据模型、API 设计）
@@ -165,12 +165,12 @@ skills/
 
 ## 如何使用
 
-### 1. 安装 OpenSkills
+### 1. 安装 OpenSpec & OpenSkills
 
-确保本地安装 Node.js（需 v20.6+）和 Git，之后安装 OpenSkills：
+确保本地安装 Node.js（需 v20.6+）和 Git，之后安装 OpenSpec 和 OpenSkills：
 
 ```bash
-npm install -g openskills
+npm install -g @fission-ai/openspec@latest & npm install -g openskills
 ```
 
 ### 2. 安装 Skill
@@ -181,9 +181,58 @@ openskills install git@coding.jd.com:skills-group/skills.git --global
 
 选择 Skill 全局安装，安装目录在 `~/.claude/skills`。
 
-### 3. 同步 Skill 到工程中
+### 3. 设置 AI 编程工具（可选）
 
-如果是在 JoyCode 使用此 Skill，需要在工程根目录执行以下命令，同步 Skill 信息到 `.agent/AGENTS.md`：
+如果 AI 编程工具不支持 Skill，需要先设置 Skills 快捷指令提示词（或者 Rules）。
+
+<details>
+<summary><strong>Use skills to improve performs specific tasks</strong></summary>
+
+```markdown
+<!-- SKILLS:START -->
+**Guardrails**
+- Only activate skills listed in [`@/.agent/AGENTS.md`](.agent/AGENTS.md) when explicitly named (e.g., `<skill_name>`) or when the task clearly matches a skill's description.
+- Use the minimal set of skills required for the request; do not carry skills across turns unless re-mentioned.
+- Maintain context hygiene: open the skill's `SKILL.md` first, and only load specific files from `references/`, `assets/` or `scripts/` if strictly necessary.
+- Prefer running existing scripts or reusing `assets/` templates over rewriting code from scratch.
+- If a skill is blocked (e.g., missing files) or ambiguous, briefly state the issue and proceed with the best fallback.
+
+**Steps**
+1. Review `<available_skills>` in  [`@/.agent/AGENTS.md`](.agent/AGENTS.md) to identify the correct skill (name, description, path) for the user's request.
+2. Announce the chosen skill(s) and the rationale in a single short line before execution.
+3. Open the target `SKILL.md` and read instructions using **progressive disclosure** (read only enough to follow the current workflow).
+4. Load specific resources from `references/` (selecting only relevant variants for the framework/domain) or `assets/` based on the task needs.
+5. Execute or patch files found in `scripts/` to automate tasks instead of manually retyping large code blocks.
+6. Coordinate multiple skills by stating the execution order; summarize long sections of context instead of pasting them entirely.
+
+**Reference**
+- Open  [`@/.agent/AGENTS.md`](.agent/AGENTS.md) to find the authoritative list of available skills and their locations.
+- Invoke Bash("openskills read <skill-name>"), the skill content loads with detailed task completion instructions and provides a base directory for resolving bundled resources like `references/`, `scripts/`, and `assets/`.
+<!-- SKILLS:END -->
+```
+
+</details>
+
+### 4. 初始化工程
+
+**初始化 OpenSpec 目录**
+
+需要在工程根目录执行以下命令
+
+```bash
+openspec init
+```
+
+初始化 OpenSpec 后，在 AI 编程工具中输入以下提示词，填充 `openspec/config.yaml`，请确保 AI 填充的内容符合实际情况。
+
+```markdown
+Please read openspec/config.yaml and help me fill it out
+with details about my project, tech stack, code style guides, test guides, domain knowledge
+```
+
+**同步 Skill 到工程中**
+
+如果 AI 编程工具还不支持 Skill，需要在工程根目录执行以下命令，同步 Skill 信息到 `.agent/AGENTS.md`。
 
 ```bash
 openskills sync --output .agent/AGENTS.md
@@ -191,7 +240,7 @@ openskills sync --output .agent/AGENTS.md
 
 ### 4. 使用 Skill
 
-在 JoyCode 中，设置好快捷指令提示词后，可以通过 `/skills use <skill-name>` 的方式调用相应的 Skill。
+设置好快捷指令提示词后，可以通过 `/skills use <skill-name> skill` 的方式调用相应的 Skill。
 
 **使用示例**:
 
@@ -200,10 +249,10 @@ openskills sync --output .agent/AGENTS.md
 /skills use tech-design-writer skill [joyspace地址或需求文档markdown]
 
 # 生成测试用例文档
-/skills use test-spec-writer skill [需求文档、技术文档]
+/skills use test-spec-writer skill [需求文档或技术文档]
 
 # 拆分大型技术方案为多个 OpenSpec Change
-/skills use spec-splitter skill [技术文档、测试用例]
+/skills use spec-splitter skill [技术文档或测试用例]
 
 # 实现 OpenSpec Change（完整流程）
 /skills use spec-coder skill [change名称]

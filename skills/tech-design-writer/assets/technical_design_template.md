@@ -75,7 +75,7 @@ end
 ### 5.1 用户表
 
 ```sql
-CREATE TABLE IF NOT EXISTS `users` (
+CREATE TABLE IF NOT EXISTS `user` (
   `id` bigint NOT NULL AUTO_INCREMENT COMMENT '主键ID',
   `username` varchar(64) NOT NULL COMMENT '用户名',
   `password` varchar(128) NOT NULL COMMENT '加密密码',
@@ -144,4 +144,3 @@ end
 | auth-service | 认证 | 登录接口 | 面客 | 校验账号密码，生成 JWT Token，记录登录日志。 | 4h | 张三 | 待开发 |
 | auth-service | 认证 | 短信验证码接口 | 面客 | 集成短信服务商 SDK，实现验证码生成与缓存（Redis），设置 60s 发送间隔。 | 3h | 李四 | 待开发 |
 | user-service | 管理 | 用户列表接口 | 运管 | 支持按用户名、手机号、注册时间筛选分页查询。 | 2h | 李四 | 待开发 |
-| frontend | 登录页 | 登录页面开发 | 面客 | 实现登录表单 UI，对接登录接口，处理 Token 存储与路由跳转。 | 4h | 王五 | 待开发 |

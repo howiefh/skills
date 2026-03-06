@@ -35,7 +35,7 @@ b. **Prepare Rulebooks**:
      - **If it exists**, read it.
      - **If it does not exist**:
        1. Inform the user: `"I noticed you don't have a 'coding-guide.md'. I will create a draft for you by analyzing your project's existing code."`
-       2. Copy the template from [`assets/coding-guide-template.md`](assets/coding-guide-template.md) to `coding-guide.md` in the project root.
+       2. Copy the template from [`assets/coding_guide_template.md`](assets/coding_guide_template.md) to `coding-guide.md` in the project root.
        3. **Explore the codebase**: Sample several representative source files to analyze existing patterns for naming conventions, file structure, and common library usage.
        4. **Update the draft**: Fill in the `[TODO]` sections of the newly created `coding-guide.md` with your findings.
        5. **Present for confirmation**: Show the auto-populated guide to the user and ask for approval before proceeding.

@@ -1,10 +1,10 @@
 # Phase 1: Integration Test Generation
 
 ## Purpose
-Generate deep integration tests for business components (JSF, JMQ, Job, Controller, Service) with Spring context and realistic dependency handling.
+Generate deep integration tests for business components (Dubbo/JSF, MQ, Job, Controller, Service) with Spring context and realistic dependency handling.
 
 ## Reference Template
-[`@/assets/integration-test.groovy`](../assets/integration-test.groovy)
+[`@/assets/TargetFacadeImplTest.groovy`](../assets/TargetFacadeImplTest.groovy)
 
 ## Generation Steps
 
@@ -29,7 +29,7 @@ Generate deep integration tests for business components (JSF, JMQ, Job, Controll
 
 1.  **List Candidates**: Scan all fields in the class under test.
 2.  **Recursive Check**: For each Internal Dependency (Service/Manager), scan *its* fields too.
-3.  **Apply Checklist**: You **MUST** read and use [`@/references/mocking-checklist.md`](../references/mocking-checklist.md) to decide for each field.
+3.  **Apply Checklist**: You **MUST** read and use [`@/references/mocking_checklist.md`](../references/mocking_checklist.md) to decide for each field.
 4.  **Output Table**: You **MUST** output this table in your thought process:
 
 | Field Name | Component Type | Source Location | Decision | Reason |

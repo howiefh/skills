@@ -1,6 +1,6 @@
 ---
 name: tech-design-writer
-description: Comprehensive technical design document generator. Use when you need to transform raw requirements (from markdown or JoySpace) into a standardized technical design document, handling ambiguity clarification and adherence to project architecture.
+description: Comprehensive technical design document generator. Use when you need to transform raw requirements (from markdown or URL) into a standardized technical design document, handling ambiguity clarification and adherence to project architecture.
 ---
 
 # Technical Design Writer
@@ -11,9 +11,9 @@ This skill automates the creation of high-quality technical design documents by 
 
 ### 1. Requirement Collection
 
--   **Ask for Input**: Request the requirement document (local file path or JoySpace URL).
+-   **Ask for Input**: Request the requirement document (local file path or URL).
 -   **Process Input**:
-    -   **JoySpace URL**: Execute fetch <url> to download content into `docs/prds` directory.
+    -   **URL**: Execute fetch <url> to download content into `docs/prds` directory.
     -   **Local File**: Read content directly.
 
 ### 2. Deep Analysis & Contextualization
@@ -31,7 +31,7 @@ This skill automates the creation of high-quality technical design documents by 
 
 ### 4. Document Generation
 
--   **Load Template**: Read `assets/technical-design-template.md`.
+-   **Load Template**: Read [`assets/technical_design_template.md`](assets/technical_design_template.md).
 -   **Draft Content**:
     -   **Background**: Summarize business context.
     -   **Use Cases**: Generate PlantUML actor/use-case diagrams.
@@ -46,4 +46,4 @@ This skill automates the creation of high-quality technical design documents by 
 
 ## Assets
 
--   `assets/technical-design-template.md`: Standard template for technical design documents.
+-   [`assets/technical_design_template.md`](assets/technical_design_template.md): Standard template for technical design documents.

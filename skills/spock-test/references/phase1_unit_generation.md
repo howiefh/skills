@@ -4,7 +4,7 @@
 Generate isolated unit tests for utility classes, helpers, and POJOs without Spring context.
 
 ## Reference Template
-[`@/assets/unit-test.groovy`](../assets/unit-test.groovy)
+[`@/assets/TargetUtilTest.groovy`](../assets/TargetUtilTest.groovy)
 
 ## Generation Steps
 

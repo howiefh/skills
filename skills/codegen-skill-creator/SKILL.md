@@ -11,7 +11,7 @@ This skill analyzes a reference Facade implementation to understand your project
 
 ### 1. Facade (The Entry Point)
 A **Facade** is the outermost exposure layer of a functional unit. It is not limited to specific protocols but includes any component that triggers business logic, such as:
-- **Synchronous API**: Web Controllers (REST/MVC), JSF/Dubbo Providers (RPC).
+- **Synchronous API**: Web Controllers (REST/MVC), Dubbo/JSF Providers (RPC).
 - **Asynchronous Triggers**: MQ Consumers (Message Listeners), Event Bus Subscribers.
 - **Automated Tasks**: Scheduled Jobs (Cron/ElasticJob/EasyJob).
 - **Other Proxies**: Gateway Handlers, GraphQL Resolvers.
@@ -79,7 +79,7 @@ Generate the new skill in `skills/code-generator/`:
 1.  **Generate Assets**: Save the abstracted code as templates in `assets/java/` and `assets/xml/`.
     -   Example: `assets/java/FacadeImpl.java`, `assets/xml/Mapper.xml`.
 2.  **Generate SKILL.md**:
-    -   Read [`assets/TARGET_SKILL_PROMPT_TEMPLATE.md`](assets/TARGET_SKILL_PROMPT_TEMPLATE.md).
+    -   Read [`assets/code_generator_skill_template.md`](assets/code_generator_skill_template.md).
     -   **Resolve Paths**: Replace path placeholders (e.g., `{{facade_impl_module_path}}`) with the **actual relative paths** discovered in Phase 1 (e.g., `marketing-facade/src/main/java`).
     -   **Write File**: Save the fully resolved content to `skills/code-generator/SKILL.md`.
 
