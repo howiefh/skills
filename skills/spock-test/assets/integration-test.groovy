@@ -2,7 +2,7 @@ package com.example.facade
 
 import spock.lang.Specification
 import spock.lang.Subject
-import com.jdcloud.mkt.touch.SpockBaseTest // Remove or Change based on guide
+import com.example.touch.SpockBaseTest // Remove or Change based on guide
 import org.spockframework.spring.SpringBean
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.test.context.jdbc.Sql

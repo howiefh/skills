@@ -1,58 +1,242 @@
 # Skills
 
-Skills 是一个AI辅助开发技能集合项目，专注于为AI助手提供标准化的开发能力（Skills）和规范。
+Skills 是一个 AI 辅助开发技能集合项目，专注于为 AI 助手提供标准化的开发能力（Skills）和规范。通过 OpenSpec 规范化需求、设计和编码流程，并提供一系列可复用的 Skills 来提升开发效率。
 
 ## 项目概述
 
-本项目是一个专门管理AI助手技能（Skills）的仓库，主要用于定义AI助手在不同场景下的行为规范和工作流程。它通过 OpenSpec 规范化需求、设计和编码流程，并提供一系列可复用的 Skills 来提升开发效率。
+本项目是一个专门管理 AI 助手技能（Skills）的仓库，用于定义 AI 助手在不同场景下的行为规范和工作流程。每个 Skill 都是一个独立的模块，包含：
 
-## 项目结构
+- **SKILL.md**: 技能的核心定义和工作流程
+- **references/**: 参考文档和详细指南
+- **assets/**: 模板文件资源
+
+### 核心设计理念
+
+Skills 基于以下原则设计：
+
+1. **渐进式披露**: 三级加载系统管理上下文效率
+   - 元数据（name + description）: 始终加载 (~100 words)
+   - SKILL.md 主体: 技能触发时加载 (<5k words)
+   - Bundled Resources: 按需加载（无限制）
+
+2. **专业化分工**: 每个 Skill 专注于特定领域
+   - 需求分析 → 技术设计 → 代码实现 → 代码评审 → 测试生成 → 验证
+   - 完整的工作流程由多个 Skills 协调完成
+
+3. **规范化交付**: 通过 OpenSpec 统一需求和设计规范
+
+## Skills 目录
 
 ```
-skills/                        # 业务开发
-├── tech-design-writer         # 技术设计文档生成
-├── spec-splitter              # openspec 拆分
-├── test-spec-writer           # 测试规约
-├── codegen-skill-creator      # 生成可复用的代码生成
-├── code-reviewer              # 代码评审
-└── spock-test                 # Spock 测试生成与验证
+skills/
+├── tech-design-writer/           # 技术设计文档生成
+├── test-spec-writer/             # 测试规约
+├── spec-splitter/                # OpenSpec 拆分
+├── spec-coder/                   # Spec 编程 - 主编排技能
+├── codegen-skill-creator/        # 代码生成 Skill 创建
+├── code-reviewer/                # 代码评审
+└── spock-test/                   # Spock 测试生成与验证
+```
+
+
+### 1. tech-design-writer (技术设计文档生成)
+
+**功能**: 将原始需求（Markdown 或 JoySpace）转换为标准化的技术设计文档。
+
+**工作流程**:
+1. 需求收集（处理 JoySpace URL 或本地文件）
+2. 深度分析与上下文理解（分析代码库、检查 openspec 规范）
+3. 交互式澄清（识别模糊点并与用户确认）
+4. 文档生成（背景、用例、流程图、数据模型、API 设计）
+5. 输出最终文档
+
+**触发场景**: 需要生成技术设计文档
+
+---
+
+### 2. test-spec-writer (测试规约)
+
+**功能**: 从需求或技术文档生成标准化、全面的测试用例。
+
+**核心原则**:
+- **全面覆盖**: 功能路径、边界值、错误处理、状态转换
+- **标准化分类**: 新增需求 / 修改需求 / 移除需求
+- **严格格式**: Given/When/Then (Gherkin-style)
+- **可追溯性**: 需求与测试用例的清晰映射
+
+**触发场景**: 需要生成测试用例文档
+
+---
+
+### 3. spec-splitter (Spec 拆分)
+
+**功能**: 将大型技术文档分解为多个独立的 OpenSpec change proposals。
+
+**工作流程**:
+1. 收集信息（技术文档 + 测试用例文档）
+2. 分析并制定变更单元
+3. 为每个变更单元生成完整的 OpenSpec proposal
+4. 输出最终摘要
+
+**触发场景**: 大型技术方案需要拆分为可独立执行的变更
+
+---
+
+### 4. spec-coder (Spec 编程)
+
+**功能**: 实现 OpenSpec change 的主编排技能，通过协调 `code-generator` (由 codegen-skill-creator 生成)、`code-reviewer` 和 `spock-test` 完成端到端交付。
+
+**工作流程**:
+1. 识别 OpenSpec change
+2. 能力评估（检查所需技能是否可用）
+3. 制定计划并确认（质量优先工作流）
+4. 执行循环（生成 → 评审 → 测试）
+5. 最终验证与归档
+
+**触发场景**: 用户要求实现一个完整的 OpenSpec change
+
+---
+
+### 5. codegen-skill-creator (代码生成 Skill 创建)
+
+**功能**: 扫描项目的 Facade 实现，反向工程其架构，生成可复用的"代码生成 Skill"。
+
+**架构术语**:
+- **Facade**: 功能单元的最外层暴露层（API/RPC/JMQ/Job）
+- **Vertical Slice**: 完整的依赖链（Facade → Service → Manager → Dao）
+
+**工作流程**:
+1. 输入收集（参考 Facade 实现类）
+2. 深度链式分析（模块结构、命名规范、依赖追溯）
+3. 模板抽象（将具体代码转换为通用模板）
+4. Skill 生成（创建模板和 SKILL.md）
+
+**触发场景**: 需要创建新的业务代码生成 Skill
+
+---
+
+### 6. code-reviewer (代码评审)
+
+**功能**: 专业的自动化代码评审，结合项目规则（openspec/, coding-guide.md）和语言最佳实践提供清晰、可操作的反馈。
+
+**工作流程**:
+1. 识别范围并准备环境
+2. 深度分析（Requirements Adherence, Project Standards, Best Practices, Maintainability）
+3. 呈现优先级评审报告（Critical / Improvement / Nitpick）
+4. 应用批准的修复
+
+**触发场景**: 需要审查本地 git 变更、检查代码质量
+
+---
+
+### 7. spock-test (Spock 测试生成)
+
+**功能**: 为 Java/Groovy 项目生成 Spock 测试，包含验证循环（执行 → 分析 → 修复）。
+
+**测试策略**:
+- **集成测试**: JSF/JMQ/Job/Controller/Service，加载 Spring Context
+- **单元测试**: Utils/Helpers，无 Spring Context
+
+**工作流程**:
+1. 环境发现（检查 test-guide.md）
+2. 选择策略（单元测试 vs 集成测试）
+3. 生成测试代码
+4. 验证与修复（Maven 执行循环）
+
+**触发场景**: 需要为业务代码生成 Spock 测试
+
+---
+
+## 工作流
+
+完整的 AI 辅助开发流程如下：
+
+```
+需求文档 (PRD)
+    ↓
+[tech-design-writer] → 技术设计文档
+    ↓
+[test-spec-writer] → 测试用例文档
+    ↓
+[spec-splitter] → 拆分为多个 OpenSpec Changes
+    ↓
+[spec-coder] → 代码实现
 ```
 
 ## 如何使用
 
-1. **安装OpenSkills**：
+### 1. 安装 OpenSkills
 
-   确保本地安装 Node.js（需 v20.6+）和Git，之后安装OpenSkills。
-   ```bash
-   npm install -g openskills
-   ```
+确保本地安装 Node.js（需 v20.6+）和 Git，之后安装 OpenSkills：
 
-2. **安装Skill**：
-   ```bash
-   openskills install git@coding.jd.com:skills-group/skills.git --global  
-   ```
-   选择 Skill 全局安装，安装目录在`~/.claude/skills`。
+```bash
+npm install -g openskills
+```
 
-3. **同步Skill到工程中**：
+### 2. 安装 Skill
 
-   如果是在JoyCode使用此Skill，需要在工程根目录执行以下命令，同步Skill信息到 `.agent/AGENTS.md`，并第2步设置 JoyCode 快捷指令提示词。
-   ```bash
-   openskills sync --output .agent/AGENTS.md
-   ```
+```bash
+openskills install git@coding.jd.com:skills-group/skills.git --global  
+```
 
-4. **使用Skill**：
+选择 Skill 全局安装，安装目录在 `~/.claude/skills`。
 
-    在 JoyCode 中，设置好快捷指令提示词后，可以通过 `/skills Skill 名称` 的方式调用相应的 Skill。例如：
+### 3. 同步 Skill 到工程中
 
-    - 生成技术设计：`/skills use tech-design-writer skill [joyspace地址或需求文档markdown]`
-    - 生成测试用例：`/skills use spock-test skill [被测类]`
-    - 生成业务代码 Skill：`/skills use codegen-skill-creator skill [用来参考的facade类]`
+如果是在 JoyCode 使用此 Skill，需要在工程根目录执行以下命令，同步 Skill 信息到 `.agent/AGENTS.md`：
 
-## 作用
+```bash
+openskills sync --output .agent/AGENTS.md
+```
+
+### 4. 使用 Skill
+
+在 JoyCode 中，设置好快捷指令提示词后，可以通过 `/skills use <skill-name>` 的方式调用相应的 Skill。
+
+**使用示例**:
+
+```bash
+# 生成技术设计文档
+/skills use tech-design-writer skill [joyspace地址或需求文档markdown]
+
+# 生成测试用例文档
+/skills use test-spec-writer skill [需求文档、技术文档]
+
+# 拆分大型技术方案为多个 OpenSpec Change
+/skills use spec-splitter skill [技术文档、测试用例]
+
+# 实现 OpenSpec Change（完整流程）
+/skills use spec-coder skill [change名称]
+```
+
+**依赖关系**
+
+```
+spec-coder
+    ├── code-generator (generated by codegen-skill-creator)
+    ├── code-reviewer
+    └── spock-test
+```
+
+以下三个 Skill 也可以单独使用。
+
+```bash
+# 创建新的代码生成 Skill
+/skills use codegen-skill-creator skill [参考的Facade类]
+
+# 代码评审
+/skills use code-reviewer skill [change名称]
+
+# 生成 Spock 测试
+/skills use spock-test skill [被测类]
+```
+
+## 作用与价值
 
 本项目主要用于：
 
-- **标准化流程**：为AI助手提供标准化的工作流程和行为规范。
-- **规范化开发**：通过 OpenSpec 规范化需求澄清、架构设计和代码实现的过程。
-- **效率提升**：提供可重用的技能模板 (Skills)，自动化常见开发任务（如文档编写、代码生成、测试生成）。
-- **知识复用**：通过 Skill 机制沉淀团队的最佳实践和编码规范。
+- **标准化流程**: 为 AI 助手提供标准化的工作流程和行为规范
+- **规范化开发**: 通过 OpenSpec 规范化需求澄清、架构设计和代码实现的过程
+- **效率提升**: 提供可重用的技能模板（Skills），自动化常见开发任务
+- **质量保证**: 代码评审和测试验证确保交付质量
+- **知识复用**: 通过 Skill 机制沉淀团队的最佳实践和编码规范

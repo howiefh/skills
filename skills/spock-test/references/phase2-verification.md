@@ -14,7 +14,7 @@ Run the specific test case using Maven:
 **MANDATORY REQUIREMENTS**:
 - **MUST** use `/bin/sh -l -c` (login shell) to ensure JAVA_HOME and other environment variables are loaded
 - **MUST** include `&& echo 'Test Passed'` at the end - this is required to detect test success
-- **MUST** replace `[FullyQualifiedClassName]` with actual test class (e.g., `com.jd.TargetTest`)
+- **MUST** replace `[FullyQualifiedClassName]` with actual test class (e.g., `com.example.TargetTest`)
 - **MUST** replace `[MavenSubModule]` with actual module name (e.g., `app-service`)
 
 **FORBIDDEN**:

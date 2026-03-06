@@ -68,7 +68,7 @@ The "Vertical Slice" refers to the complete **Dependency Trace** starting from t
 Transform the specific code into generic templates using these rules:
 -   **Entity Name**: Replace `UserCoupon` with `{{Entity}}`.
 -   **Variable Name**: Replace `userCoupon` with `{{entity}}`.
--   **Package**: Replace `com.jd.mkt...` with `{{basePackage}}...`.
+-   **Package**: Replace `com.example...` with `{{basePackage}}...`.
 -   **Preserve**: Annotations, imports (generic ones), and structural logic.
 -   **Dynamic Content**: For fields and methods specific to the business logic, instruct the target skill to **adapt** them based on the input DDL/Requirement, rather than creating complex template loops.
 
