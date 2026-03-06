@@ -9,12 +9,13 @@ Skills 是一个AI辅助开发技能集合项目，专注于为AI助手提供标
 ## 项目结构
 
 ```
-skills/                        # 业务开发 Skills
-├── codegen-skill-creator      # 生成可复用的代码生成 Skill
-├── openspec-decomposer        # openspec 拆分 Skill
-├── spock-test                 # Spock 测试生成与验证 Skill
-├── tech-design-writer         # 技术设计文档生成 Skill
-└── test-spec-writer           # 测试规约 Skill
+skills/                        # 业务开发
+├── tech-design-writer         # 技术设计文档生成
+├── spec-splitter              # openspec 拆分
+├── test-spec-writer           # 测试规约
+├── codegen-skill-creator      # 生成可复用的代码生成
+├── code-reviewer              # 代码评审
+└── spock-test                 # Spock 测试生成与验证
 ```
 
 ## 如何使用

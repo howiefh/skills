@@ -1,9 +1,9 @@
 ---
-name: openspec-decomposer
+name: spec-splitter
 description: Generates multiple OpenSpec change proposals from technical and test case documentation. Use when a large technical plan needs to be broken down into executable changes for an AI coding tool.
 ---
 
-# OpenSpec Decomposer
+# Spec Splitter
 
 This skill orchestrates the decomposition of large technical documents into multiple, independent OpenSpec change proposals. Its primary function is to analyze and partition the work, then to delegate the generation of each proposal to a detailed fast-forward procedure.
 
