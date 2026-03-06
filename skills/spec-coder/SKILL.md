@@ -26,7 +26,7 @@ First, identify the OpenSpec change to be implemented. This is a mandatory prere
 Before planning, verify that all necessary "expert" skills are available and analyze the tasks.
 
 a. **Check for Required Skills**:
-- **Discover the list of all available skills** by using your built-in tools, falling back to reading `.agent/AGENTS.md`, then running `openskills list`, and ultimately `npx skills ls -g`.
+- **Discover the list of all available skills** by using your built-in tools, falling back to running `npx skills ls -g`, then reading `.agent/AGENTS.md`, and ultimately running `openskills list`.
 - **From that list, verify** if `code-generator`, `code-reviewer`, and `spock-test` are present. Mark any missing skill as **unavailable**.
 
 b. **Analyze Tasks**:

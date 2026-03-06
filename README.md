@@ -1,6 +1,6 @@
 # Skills
 
-Skills 是一个 AI 辅助开发技能集合项目，专注于为 AI 助手提供标准化的开发能力（Skills）和规范。通过 OpenSpec 规范化需求、设计和编码流程，并提供一系列可复用的 Skills 来提升开发效率。
+Skills 是一个 AI 辅助开发技能集合项目，专注于为 AI 助手提供标准化的开发能力（Skills）和规范。通过 OpenSpec 规范化编码流程，并提供一系列可复用的 Skills 来提升产研效率。
 
 ## 项目概述
 
@@ -29,6 +29,7 @@ Skills 基于以下原则设计：
 
 ```
 skills/
+├── prd-writer/                   # 产品需求文档生成
 ├── tech-design-writer/           # 技术设计文档生成
 ├── test-spec-writer/             # 测试规约
 ├── spec-splitter/                # OpenSpec 拆分
@@ -39,9 +40,27 @@ skills/
 ```
 
 
-### 1. tech-design-writer (技术设计文档生成)
+### 1. prd-writer (产品需求文档生成)
 
-**功能**: 将原始需求（Markdown 或 URL转换为标准化的技术设计文档。
+**功能**: 将高层次需求（URL、文件或简单文本描述）转换为详细且结构化的产品需求文档（PRD）。
+
+**工作流程**:
+1. 收集并分析需求（识别输入类型并加载内容）
+2. 澄清缺失信息（对比模板识别差距，向用户提问确认）
+3. 生成 PRD 内容（填充模板，生成流程图 PlantUML/Mermaid，生成 HTML 原型）
+4. 创建文件并报告（生成目录结构，保存 PRD 和原型）
+
+**输出**:
+- `docs/prds/<version>-<requirement-name>/prd.md`
+- `docs/prds/<version>-<requirement-name>/prototypes/<prototype_name>.html`
+
+**触发场景**: 需要从原始需求生成专业的产品需求文档
+
+---
+
+### 2. tech-design-writer (技术设计文档生成)
+
+**功能**: 将原始需求（Markdown 或 URL）转换为标准化的技术设计文档。
 
 **工作流程**:
 1. 需求收集（处理 URL 或本地文件）
@@ -54,7 +73,7 @@ skills/
 
 ---
 
-### 2. test-spec-writer (测试规约)
+### 3. test-spec-writer (测试规约)
 
 **功能**: 从需求或技术文档生成标准化、全面的测试用例。
 
@@ -68,7 +87,7 @@ skills/
 
 ---
 
-### 3. spec-splitter (Spec 拆分)
+### 4. spec-splitter (Spec 拆分)
 
 **功能**: 将大型技术文档分解为多个独立的 OpenSpec change proposals。
 
@@ -82,7 +101,7 @@ skills/
 
 ---
 
-### 4. spec-coder (Spec 编程)
+### 5. spec-coder (Spec 编程)
 
 **功能**: 实现 OpenSpec change 的主编排技能，通过协调 `code-generator` (由 codegen-skill-creator 生成)、`code-reviewer` 和 `spock-test` 完成端到端交付。
 
@@ -97,7 +116,7 @@ skills/
 
 ---
 
-### 5. codegen-skill-creator (代码生成 Skill 创建)
+### 6. codegen-skill-creator (代码生成 Skill 创建)
 
 **功能**: 扫描项目的 Facade 实现，反向工程其架构，生成可复用的"代码生成 Skill"。
 
@@ -115,9 +134,9 @@ skills/
 
 ---
 
-### 6. code-reviewer (代码评审)
+### 7. code-reviewer (代码评审)
 
-**功能**: 专业的自动化代码评审，结合项目规则（openspec/, coding-guide.md）和语言最佳实践提供清晰、可操作的反馈。
+**功能**: 专业的自动化代码评审，结合项目规则（`openspec/`, `coding-guide.md`）和语言最佳实践提供清晰、可操作的反馈。
 
 **工作流程**:
 1. 识别范围并准备环境
@@ -129,7 +148,7 @@ skills/
 
 ---
 
-### 7. spock-test (Spock 测试生成)
+### 8. spock-test (Spock 测试生成)
 
 **功能**: 为 Java/Groovy 项目生成 Spock 测试，包含验证循环（执行 → 分析 → 修复）。
 
@@ -138,7 +157,7 @@ skills/
 - **单元测试**: Utils/Helpers，无 Spring Context
 
 **工作流程**:
-1. 环境发现（检查 test-guide.md）
+1. 环境发现（检查 `test-guide.md`）
 2. 选择策略（单元测试 vs 集成测试）
 3. 生成测试代码
 4. 验证与修复（Maven 执行循环）
@@ -152,7 +171,9 @@ skills/
 完整的 AI 辅助开发流程如下：
 
 ```
-需求文档 (PRD)
+业务需求
+    ↓
+[prd-writer] → 产品需求文档
     ↓
 [tech-design-writer] → 技术设计文档
     ↓
@@ -165,40 +186,74 @@ skills/
 
 ## 如何使用
 
-### 1. 安装 OpenSpec & OpenSkills
+### 1. 安装 OpenSpec（必须）
 
-确保本地安装 Node.js（需 v20.6+）和 Git，之后安装 OpenSpec 和 OpenSkills：
+OpenSpec 是本项目 Skills 的核心依赖，用于规范化编码流程。
 
-```bash
-npm install -g @fission-ai/openspec@latest & npm install -g openskills
-```
-
-### 2. 安装 Skill
+确保本地安装 Node.js（需 v20.6+）和 Git，之后安装 OpenSpec：
 
 ```bash
-openskills install git@coding.jd.com:skills-group/skills.git --global  
+npm install -g @fission-ai/openspec@latest
 ```
 
-选择 Skill 全局安装，安装目录在 `~/.claude/skills`。
+### 2. 安装 Skills
 
-### 3. 设置 AI 编程工具（可选）
-
-如果 AI 编程工具不支持 Skill，需要先设置 Skills 快捷指令提示词（或者 Rules）。
+根据你的 AI 编程工具选择不同的安装方式：
 
 <details>
-<summary><strong>Use skills to improve performs specific tasks</strong></summary>
+<summary><strong>1. AI 编程工具已支持 Skills</strong></summary>
+
+如果你的 AI 编程工具（如 Claude Code、OpenCode、Cursor 等）原生支持 Skills，可以直接通过以下命令安装 Skills。
+
+```bash
+npx skills add howiefh/skills --skill '*' -g -a claude-code -y
+```
+
+安装后 Skills 会安装到 `~/.agents/skills/` 和 `~/.claude/skills`。
+</details>
+
+<details>
+<summary><strong>2. AI 编程工具不支持 Skills</strong></summary>
+
+需要安装 OpenSkills 作为桥接层，并配置快捷指令。
+
+**安装 OpenSkills：**
+
+```bash
+npm install -g openskills
+```
+
+**安装 Skills：**
+
+```bash
+openskills install howiefh/skills --global  
+```
+
+安装后 Skills 会安装到 `~/.claude/skills`。
+
+**同步 Skill 到工程：**
+
+需要在工程根目录执行以下命令，同步 Skills 信息到 `.agent/AGENTS.md`：
+
+```bash
+openskills sync --output .agent/AGENTS.md
+```
+
+**配置快捷指令：**
+
+在 AI 编程工具中添加名为 `skills` 的快捷指令，指令提示词配置以下内容：
 
 ```markdown
 <!-- SKILLS:START -->
 **Guardrails**
-- Only activate skills listed in [`@/.agent/AGENTS.md`](.agent/AGENTS.md) when explicitly named (e.g., `<skill_name>`) or when the task clearly matches a skill's description.
+- Only activate skills listed in`@/.agent/AGENTS.md` when explicitly named (e.g., `<skill_name>`) or when the task clearly matches a skill's description.
 - Use the minimal set of skills required for the request; do not carry skills across turns unless re-mentioned.
 - Maintain context hygiene: open the skill's `SKILL.md` first, and only load specific files from `references/`, `assets/` or `scripts/` if strictly necessary.
 - Prefer running existing scripts or reusing `assets/` templates over rewriting code from scratch.
 - If a skill is blocked (e.g., missing files) or ambiguous, briefly state the issue and proceed with the best fallback.
 
 **Steps**
-1. Review `<available_skills>` in  [`@/.agent/AGENTS.md`](.agent/AGENTS.md) to identify the correct skill (name, description, path) for the user's request.
+1. Review `<available_skills>` in `@/.agent/AGENTS.md` to identify the correct skill (name, description, path) for the user's request.
 2. Announce the chosen skill(s) and the rationale in a single short line before execution.
 3. Open the target `SKILL.md` and read instructions using **progressive disclosure** (read only enough to follow the current workflow).
 4. Load specific resources from `references/` (selecting only relevant variants for the framework/domain) or `assets/` based on the task needs.
@@ -206,53 +261,46 @@ openskills install git@coding.jd.com:skills-group/skills.git --global
 6. Coordinate multiple skills by stating the execution order; summarize long sections of context instead of pasting them entirely.
 
 **Reference**
-- Open  [`@/.agent/AGENTS.md`](.agent/AGENTS.md) to find the authoritative list of available skills and their locations.
+- Open `@/.agent/AGENTS.md` to find the authoritative list of available skills and their locations.
 - Invoke Bash("openskills read <skill-name>"), the skill content loads with detailed task completion instructions and provides a base directory for resolving bundled resources like `references/`, `scripts/`, and `assets/`.
 <!-- SKILLS:END -->
 ```
 
 </details>
 
-### 4. 初始化工程
+### 3. 初始化工程
 
-**初始化 OpenSpec 目录**
-
-需要在工程根目录执行以下命令
+在工程根目录执行以下命令：
 
 ```bash
 openspec init
 ```
 
-初始化 OpenSpec 后，在 AI 编程工具中输入以下提示词，填充 `openspec/config.yaml`，请确保 AI 填充的内容符合实际情况。
+初始化 OpenSpec 后，在 AI 编程工具中输入以下提示词，填充 `openspec/config.yaml`：
 
 ```markdown
 Please read openspec/config.yaml and help me fill it out
 with details about my project, tech stack, code style guides, test guides, domain knowledge
 ```
 
-**同步 Skill 到工程中**
-
-如果 AI 编程工具还不支持 Skill，需要在工程根目录执行以下命令，同步 Skill 信息到 `.agent/AGENTS.md`。
-
-```bash
-openskills sync --output .agent/AGENTS.md
-```
-
 ### 4. 使用 Skill
 
-设置好快捷指令提示词后，可以通过 `/skills use <skill-name> skill` 的方式调用相应的 Skill。
+如果 AI 编程工具支持 `skills` 快捷指令，可以通过 `/skills use <skill-name> skill 需求描述` 的方式使用相应的 Skill (有些 AI 编程工具支持 `/<skill-name> 需求描述` 的方式使用 Skill)。
 
 **使用示例**:
 
 ```bash
+# 生成产品需求文档
+/skills use prd-writer skill [需求描述\URL\文件路径]
+
 # 生成技术设计文档
-/skills use tech-design-writer skill [joyspace地址或需求文档markdown]
+/skills use tech-design-writer skill [URL\需求文档]
 
 # 生成测试用例文档
-/skills use test-spec-writer skill [需求文档或技术文档]
+/skills use test-spec-writer skill [需求文档\技术文档]
 
 # 拆分大型技术方案为多个 OpenSpec Change
-/skills use spec-splitter skill [技术文档或测试用例]
+/skills use spec-splitter skill [技术文档\测试用例]
 
 # 实现 OpenSpec Change（完整流程）
 /skills use spec-coder skill [change名称]

@@ -13,7 +13,7 @@ This skill automates the creation of high-quality technical design documents by 
 
 -   **Ask for Input**: Request the requirement document (local file path or URL).
 -   **Process Input**:
-    -   **URL**: Execute fetch <url> to download content into `docs/prds` directory.
+    -   **URL**: Execute fetch <url> to download content into `docs/prds/<version-requirement name>/prd.md`.
     -   **Local File**: Read content directly.
 
 ### 2. Deep Analysis & Contextualization
