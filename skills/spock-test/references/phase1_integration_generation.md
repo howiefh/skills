@@ -42,16 +42,16 @@ Generate deep integration tests for business components (Dubbo/JSF, MQ, Job, Con
 
 ### 3. Prepare Database
 - **Schema**: Refer to the **Schema File Path** defined in `test-guide.md`. Ensure required tables exist.
-- **Data**: Generate a specific data file `data_[target_module].sql` (e.g., `data_user.sql`).
+- **Data**: Generate a specific data file `data_[feature].sql` (e.g., `data_user.sql`).
   - **Location**: Save this file in the **Data Script Directory** defined in `test-guide.md`.
   - **Content**: Generate `INSERT IGNORE` statements matching your test scenarios.
-- **Consistency**: The data in `data_[target_module].sql` **MUST** match the data expected in your Spock `where` blocks
+- **Consistency**: The data in `data_[feature].sql` **MUST** match the data expected in your Spock `where` blocks
 
 ### 4. Construct Test Class
 - **Location**: Save the test file in `[Test Source Root]/[PackagePath]/`.
 - **Annotation**: Use the **Base Test Class** defined in `test-guide.md` (Do NOT default to `@SpockBaseTest` unless specified).
 - **Subject**: Annotate with `@Subject`.
-- **Test Data**: Add `@Sql(scripts = "classpath:[RelativePathTo]/data_[target_module].sql")`.
+- **Test Data**: Add `@Sql(scripts = "classpath:[RelativePathTo]/data_[feature].sql")`.
   - *Note*: Calculate the correct classpath based on the **Data Script Directory**.
 - **Dependencies**:
   - **Implement the decisions from Step 2**.

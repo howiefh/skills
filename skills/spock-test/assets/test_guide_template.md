@@ -14,7 +14,7 @@
 ## 3. Database Strategy
 - **Schema File Path**: [Path to schema.sql, e.g., "app-dao/src/main/resources/sql/schema.sql"]
 - **Data Script Directory**: [Directory for INSERT scripts, e.g., "app-core/src/test/resources/db/"]
-    - *Note: Generate `data_[module].sql` files here.*
+    - *Note: Generate `data_[feature].sql` files here.*
 
 ## 4. Project Boundaries
 

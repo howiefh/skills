@@ -1,6 +1,6 @@
-# Skills
+# TaoTechne
 
-Skills 是一个 AI 辅助开发技能集合项目，专注于为 AI 助手提供标准化的开发能力（Skills）和规范。通过 OpenSpec 规范化编码流程，并提供一系列可复用的 Skills 来提升产研效率。
+TaoTechne 是一个 AI 辅助开发技能集合项目，专注于为 AI 助手提供标准化的开发能力（Skills）和规范。通过 OpenSpec 规范化编码流程，并提供一系列可复用的 Skills 来提升产研效率。
 
 ## 项目概述
 
@@ -219,7 +219,7 @@ with details about my project, tech stack, code style guides, test guides, domai
 如果你的 AI 编程工具（如 Claude Code、OpenCode、Cursor 等）原生支持 Skills，可以直接通过以下命令安装 Skills。
 
 ```bash
-npx skills add howiefh/skills --skill '*' -g -a claude-code -y
+npx skills add howiefh/tao-techne --skill '*' -g -a claude-code -y
 ```
 
 安装后 Skills 会安装到 `~/.agents/skills/` 和 `~/.claude/skills`。
@@ -239,7 +239,7 @@ npm install -g openskills
 **安装 Skills：**
 
 ```bash
-openskills install howiefh/skills --global  
+openskills install howiefh/tao-techne --global  
 ```
 
 安装后 Skills 会安装到 `~/.claude/skills`。

@@ -18,7 +18,7 @@ import org.springframework.transaction.annotation.Transactional
  */
 @SpockBaseTest // <--- CHANGE THIS based on test-guide.md
 @Subject(TargetFacadeImpl)
-@Sql(scripts = "classpath:db/data_[target_module].sql") // <--- CHANGE THIS based on test-guide.md
+@Sql(scripts = "classpath:db/data_[feature].sql") // <--- CHANGE THIS based on test-guide.md
 class TargetFacadeImplTest extends Specification {
 
     // 1. Inject Real Bean (Internal dependencies are auto-wired)
