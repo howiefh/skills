@@ -4,6 +4,19 @@ I have reviewed your local changes and found the following:
 
 ---
 
+## Review Summary
+
+| Dimension    | Status                 |
+|--------------|------------------------|
+| Completeness | X/Y tasks, N reqs      |
+| Correctness  | M/N reqs covered       |
+| Coherence    | M followed/ N issues   |
+| Clean Code   | N issues               |
+| Architecture | N issues               |
+| Testing      | M tests, N not covered |
+
+---
+
 ## 🔴 Critical (Must Fix)
 
 ### 1. [Brief summary, e.g., "Potential NullPointerException"]

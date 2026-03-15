@@ -18,10 +18,27 @@ This skill automates the creation of high-quality technical design documents by 
 
 ### 2. Deep Analysis & Contextualization
 
--   **Understand Requirements**: Synthesize core goals and scope.
--   **Analyze Codebase**: Use search code tool to identify relevant existing components, data models, and API endpoints.
--   **Check Specifications**: Review `openspec` documentation in `openspec/specs/` for architectural constraints.
--   **Detect Conflicts**: Identify contradictions between new requirements and existing implementation.
+This phase has four sub-steps.
+
+#### 2.1 Requirement Understanding
+- Read the PRD or requirement document
+- Extract: business goals, user stories, acceptance criteria
+- Identify: what's in scope vs out of scope
+
+#### 2.2 Pattern Analysis
+- **Search for existing implementations**: Use search code tool to find similar features
+- **Identify patterns**: What existing code patterns apply?
+- **Check `openspec/specs/**`: Review any existing specifications for constraints
+
+#### 2.3 Gap Detection
+- Compare new requirements against existing patterns
+- Identify: What new components needed? What can be reused?
+- Document: Technical decisions and trade-offs
+
+#### 2.4 Conflict Detection
+- Check if new requirements contradict existing implementation
+- Identify potential integration issues
+- Plan: How to handle backwards compatibility
 
 ### 3. Interactive Clarification
 
@@ -40,9 +57,49 @@ This skill automates the creation of high-quality technical design documents by 
     -   **API Design**: Define new or modified endpoints.
 -   **Review**: ensure alignment with project standards and clarified requirements.
 
-### 5. Final Output
+### 5. Quality Checklist (MANDATORY)
+
+Before writing the final document, verify:
+
+- [ ] Background section explains WHY this change is needed
+- [ ] All user stories have corresponding technical approach
+- [ ] Flow diagrams cover main flows (happy path)
+- [ ] Error scenarios are considered
+- [ ] Data model changes are specified (CREATE/ALTER)
+- [ ] API design covers: endpoint, method, request/response format
+- [ ] Integration points (RPC/MQ/Database) are documented
+- [ ] Security considerations addressed
+- [ ] Performance implications considered
+
+If any item is missing: Add it before proceeding.
+
+### 6. Final Output
 
 -   **Write Document**: Generate the full markdown file (default: `docs/trds/<name>/tech-design.md` The `<name>` is derived from the feature name).
+
+### 7. Verification Before Delivery
+
+Before reporting completion:
+
+1. **Read your generated document**
+2. **Verify all sections have substantive content** (not just placeholders)
+3. **Check PlantUML syntax** (run through PlantUML viewer or validator)
+4. **Confirm file paths are correct**
+
+Only then report: 
+> "Technical design document created at <path>, <N> sections verified."
+
+## Guardrails
+
+**NEVER:**
+
+- Skip Step 2 (Deep Analysis) - always analyze existing code first
+- Copy patterns from other projects without checking compatibility
+- Assume existing APIs work without verifying their current implementation
+- Proceed with ambiguous requirements (must clarify first)
+- Design without considering backwards compatibility
+
+**If you catch yourself doing any of these: STOP and complete the step properly.**
 
 ## Assets
 

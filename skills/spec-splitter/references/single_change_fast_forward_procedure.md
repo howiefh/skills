@@ -2,20 +2,22 @@
 
 This document outlines the detailed sub-workflow for creating all necessary artifacts for a single OpenSpec change proposal.
 
-## 1. Derive Name and Create Directory
+## Steps
+
+### Step 1. Derive Name and Create Directory
 
 From the change unit's comprehensive description, derive a `kebab-case` name. Then, create the change directory:
 ```bash
 openspec new change "<kebab-case-name>"
 ```
 
-## 2. Initiate Iterative Artifact Generation Loop
+### Step 2. Initiate Iterative Artifact Generation Loop
 
 This is a loop driven by the `openspec status` command. You will repeat these steps until the change is ready for implementation.
 
 1. **Check Status**: Run `openspec status` to get the current state.
    ```bash
-   openspec status --change "<name>" --json
+   openspec status --change "<kebab-case-name>" --json
    ```
    Parse the JSON to get:
    - `applyRequires`: array of artifact IDs needed before implementation (e.g., `["tasks"]`)
@@ -42,7 +44,19 @@ This is a loop driven by the `openspec status` command. You will repeat these st
 
 4. **Repeat**: Go back to step `1.` (`Check Status`). Continue this loop until a final status check shows that all artifacts in `applyRequires` have a status of `"done"`.
 
-## 3. Report Completion
+### Step 3. Report Completion
 
 Once the generation loop is complete, report success to the user.
 > ✓ Fast-forward creation complete for: `<kebab-case-name>`
+
+## Artifact Creation Guidelines
+
+- Follow the `instruction` field from `openspec instructions` for each artifact type
+   - You MUST use the `openspec instructions <artifact-id> --change "<kebab-case-name>" --json` command to generate each artifact. 
+   - DO NOT use your own structure, or it will cause downstream tools to fail, leading to 10x more rework.
+- The schema defines what each artifact should contain - follow it
+- Read dependency artifacts for context before creating new ones
+- Use `template` as the structure for your output file - fill in its sections
+- **IMPORTANT**: `context` and `rules` are constraints for YOU, not content for the file
+   - DO NOT copy `<context>`, `<rules>`, `<project_context>` blocks into the artifact
+   - These guide what you write, but should never appear in the output

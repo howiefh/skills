@@ -30,6 +30,19 @@ This skill generates comprehensive, standardized test cases based on requirement
     *   **Search Codebase**: Use the search codebase tool to understand the current implementation. This is essential for identifying potential regression impacts.
     *   **CRITICAL**: Do not assume behavior; verify against existing code or specs. This step provides the baseline for regression testing.
 
+    **For modification requirements, use root-cause tracing:**
+   
+    a. **Find the affected code**: Search for the function/class being modified
+    b. **Trace the call chain**: What calls this? What does this call?
+    c. **Identify side effects**: What other functions share state with this?
+    d. **List regression risks**: What could break due to this change?
+   
+    Example:
+    - Change: Add validation to login API
+    - Regression risks: Forgot password flow, OAuth integrations, session management
+   
+    **Document these regression risks** - they become your regression test cases.
+
 3.  **Identify Gaps and Clarify**: After gathering both new requirements and existing context, analyze for ambiguities or conflicts. Ask User Question to clarify.
     *   "What are the acceptance criteria for this feature?"
     *   "Are there any specific boundary values to consider (e.g., max/min number of items)?"
@@ -59,9 +72,11 @@ Before writing the files, perform a final internal check:
 - [ ] Are boundary values, empty inputs, and max limits tested (Edge Cases)?
 - [ ] Are invalid inputs and system failure scenarios covered (Error Handling)?
 - [ ] Are all state transitions tested (if applicable)?
-- [ ] **For modification tasks, is the existing behavior understood and are regression tests included?**
+- [ ] **For modification tasks:** Are regression scenarios included?
+- [ ] **For modification tasks:** Have you traced the call chain to find all affected code?
 - [ ] Are all Test Case IDs unique and follow the `TC-<Type>-<Number>` convention?
 - [ ] Is the `Test Coverage Matrix` correctly filled out?
+- [ ] **Given/When/Then format is strictly followed**
 
 ### Step 5: Generate and Write Output Files
 
@@ -134,3 +149,50 @@ No output from the command signifies a successful execution.
 ```bash
 npm install xmindmark -g && xmindmark --outputDir ./docs/test-cases/<name> docs/test-cases/<name>/test-cases.md
 ```
+
+### Step 7: Verify Before Reporting (MANDATORY)
+
+Before reporting completion, verify:
+
+1. **File Existence Check**:
+   - Ensure `docs/test-cases/<name>/test-cases.md` strictly follows the template.
+   - Ensure `docs/test-cases/<name>/test-cases-report.md` strictly follows the template.
+
+2. **xmindmark Verification**:
+   - If xmindmark succeeded (no output = success)
+   - Verify mind map files were generated
+
+3. **Evidence-Based Reporting**:
+   > "Test spec generation complete:
+   > - Test cases file: created at <path>
+   > - Test report file: created at <path>
+   > - xmindmark: <success/failed>
+   > - Verification: all files verified"
+
+## Guardrails
+
+**NEVER:**
+
+- Skip Step 1 (Gather Full Context) - this is MANDATORY
+- Write test cases without understanding current implementation
+- Copy existing test cases without analyzing regression impact
+- Assume requirements are complete without clarification
+- Skip edge cases "because they're unlikely"
+- Skip error handling scenarios "because errors are rare"
+
+**If you catch yourself doing any of these: STOP and restart the step.**
+
+**CRITICAL: Step 1 is mandatory. Violating this will produce incorrect test cases.**
+
+**NO EXCUSE:**
+
+| Excuse | Reality |
+|--------|---------|
+| "Feature is simple, no test cases needed" | Every feature needs test coverage |
+| "Existing code is already tested" | New requirements may change behavior |
+| "User will provide test cases" | AI should generate comprehensive cases |
+| "I understand the requirements, no need to verify code" | Understanding ≠ correct implementation |
+| "Skip Step 1 to save time" | Missing context = wrong test cases = 10x rework |
+| "I can use my own format to write test cases" | Not following template = wrong xmind = 10x rework. |
+
+**If you catch yourself thinking any of these: STOP and complete Step 1 first.**

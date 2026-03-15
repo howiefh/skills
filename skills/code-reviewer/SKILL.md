@@ -45,15 +45,44 @@ b. **Prepare Rulebooks**:
 c. **Get Code Changes**: Use `git` commands directly to get the code diff based on the determined scope.
    - To review staged changes: `git diff --staged`
    - To review all changes: `git diff HEAD`
+   - To Review two commits: `git diff {BASE_COMMIT}..{REVIEW_COMMIT}`
 
 ### 2. Perform In-Depth Analysis
 
-Analyze the collected code diff. For each change, evaluate it against the following **Review Pillars**, synthesizing public knowledge (language best practices, e.g., Python's PEP 8, Java's google style guide, JavaScript's idioms) with private knowledge (project rulebooks):
+Analyze the collected code diff in two stages.
 
-1.  **Requirements Adherence (from `openspec/`)**
-2.  **Project Standards Adherence (from `coding-guide.md`)**
-3.  **Language Best Practices & Idioms**
-4.  **Maintainability, Readability, and Security**
+#### Stage 1: Requirements Adherence (Verification)
+
+**First, load the full requirement context:**
+1.  Run `openspec instructions apply --change "<change-name>" --json` to get the change directory and context files.
+2.  Read all available artifacts (`tasks.md`, `specs/`, `design.md`) from the returned `contextFiles`.
+
+**Then, verify the code against these artifacts across three dimensions:**
+
+1.  **Completeness**:
+    -   **Task Check**: Verify all tasks in `tasks.md` are marked complete (`- [x]`). Flag incomplete tasks as **CRITICAL**.
+    -   **Spec Coverage**: Ensure every requirement in `specs/` has a corresponding implementation. Flag missing implementations as **CRITICAL**.
+
+2.  **Correctness**:
+    -   **Implementation Mapping**: Verify the logic accurately reflects the requirement's intent. Flag divergences as **WARNING**.
+    -   **Scenario Coverage**: Verify all defined scenarios are handled in code or tests. Flag missing scenarios as **WARNING**.
+
+3.  **Coherence**:
+    -   **Design Adherence**: Verify code follows decisions in `design.md` (if present). Flag contradictions as **WARNING**.
+    -   **Pattern Consistency**: Check for adherence to project patterns (naming, structure). Flag deviations as **SUGGESTION**.
+
+*Note: If artifacts (specs/design) are missing, gracefully degrade by verifying what is available and noting skipped checks.*
+
+#### Stage 2: Code Quality Review
+
+Analyze the code for general quality issues:
+
+1. **Project Coding Guide Adherence** (from `coding-guide.md`)
+2. **Clean Code**: Meaningful names, single responsibility principle, DRY principle, graceful error handling, and follow the language’s coding style.
+3. **Architecture**: Scalability, performance, security, and maintainability.
+4. **Testing**: The functionality is covered by passing tests for the happy path and edge cases.
+
+**IMPORTANT: Complete Stage 1 (Requirements) BEFORE Stage 2 (Quality).**
 
 ### 3. Present Prioritized Review Report
 
@@ -61,9 +90,30 @@ Consolidate all findings into a structured, prioritized report. **The format is 
 
 Refer to [`references/report_examples.md`](references/report_examples.md) for detailed examples of how to structure each finding for different languages. The general structure is:
 
-- A top-level summary.
-- Sections for `🔴 Critical`, `🟡 Improvement`, and `🟢 Nitpick`.
-- Each finding includes **Location**, **Reason**, and a **Proposed Change** as a diff.
+**Part 1: Verification Summary**
+
+Start with a summary of the Requirements Adherence:
+
+```markdown
+| Dimension    | Status                 |
+|--------------|------------------------|
+| Completeness | X/Y tasks, N reqs      |
+| Correctness  | M/N reqs covered       |
+| Coherence    | M followed/ N issues   |
+| Clean Code   | N issues               |
+| Architecture | N issues               |
+| Testing      | M tests, N not covered |
+```
+
+**Part 2: Detailed Findings**
+
+Group all issues (from Stage 1 and Stage 2) by priority:
+
+- 🔴 Critical (Must fix): Incomplete tasks, missing requirements, security holes.
+- 🟡 Improvement (Should fix): Spec divergences, missing scenarios, design contradictions.
+- 🟢 Nitpick (Nice to fix): Pattern inconsistencies, minor style issues.
+
+Each finding must include **Location**, **Reason**, and a **Proposed Change** as a diff.
 
 After presenting the full report, ask for confirmation:
 > "Awaiting your confirmation to apply fixes. You can say 'apply all', 'apply C1, I1' (for Critical 1, Improvement 1), or 'skip all'."
@@ -74,10 +124,43 @@ This is a **low-freedom, deterministic** step.
 
 a. **Await Confirmation**: Do not proceed until the user explicitly approves which suggestions to apply.
 
-b. **Apply Changes Reliably**: For each approved suggestion, perform the change by generating and applying a patch.
+b. **Apply Changes Reliably**: For each approved suggestion, perform the change
 
-c. **Report Completion**: After applying all approved patches, confirm completion and show the final result.
+c. **Verify After Each Fix**:
+- Run: `mvn compile` or equivalent to verify no build errors
+- If build fails: STOP, fix the build error, re-verify
+
+d. **Report Completion**: After applying all approved patches, confirm completion and show the final result.
 
 > "I have successfully applied the approved changes. Here is the final state of your code:"
 >
 > **(Summary the final `git diff` to the user for verification.)**
+
+## Guardrails
+
+**NEVER:**
+
+- Skip Stage 1 (Requirements Adherence) - always verify requirements first
+- Skip security review (even for "simple" changes)
+- Skip concurrency review (even for "basic" features)
+- Approve code with critical issues
+- Skip any of the 4 review pillars
+- Proceed without user confirmation before applying fixes
+- Make changes without verification after fixing
+
+**If you catch yourself doing any of these: STOP and complete properly.**
+
+**NO EXCUSE:**
+
+| Excuse | Reality |
+|--------|---------|
+| "Code looks fine, no deep check needed" | Subtle bugs live in details |
+| "It's just an improvement, not critical" | Improvements prevent tech debt |
+| "Code runs, security doesn't matter" | Security bugs = data breaches |
+| "User said skip review" | Review protects the user |
+| "Skip security check for speed" | Security bugs are the most expensive |
+| "Skip concurrency checks" | Race conditions are hard to debug later |
+| "This is just nitpick" | Nitpicks accumulate into bad code |
+
+**If you catch yourself thinking any of these: STOP and complete full review.**
+

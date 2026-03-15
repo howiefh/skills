@@ -47,7 +47,7 @@ b. **Fill Each Section**:
 - For flow diagrams, **you must generate `plantuml` or `mermaid` code**.
 - For prototypes, generate a simple but clear HTML file (`<prototype_name>.html`) containing a wireframe (text, lists of fields, basic HTML structure).
 
-### 4. Create Files and Report
+### 4. Create Files
 
 This is a low-freedom, deterministic step for file paths, but uses your built-in tools for writing content.
 
@@ -68,5 +68,43 @@ b. **Execute File Operations**:
 
 c. **Update Prototype Link**: Ensure the final `prd.md` correctly links to the prototype (e.g., `![<prototype_name>](./prototypes/<prototype_name>.html)`).
 
-d. **Report to User**: Inform the user of the successful creation and provide the path.
-> "I have successfully created the PRD and a simple prototype. You can find them here: `docs/prds/v1.0.0-user-auth/`"
+### 5. Verify Before Reporting (MANDATORY)
+
+Before reporting completion, run these verification checks:
+
+a. **Content Completeness Check**:
+   - Re-read the template [`assets/prd_template.md`](assets/prd_template.md)
+   - Verify every mandatory section has substantive content
+   - Mark each section as verified in your notes
+
+b. **Prototype Validation**:
+   - If HTML prototype was generated, verify file exists at correct path
+   - Check that basic HTML structure is valid
+
+c. **Report with evidence**: 
+- **Evidence Before Claims**: DO NOT say "PRD is complete" without running these checks
+- **Report to User**: Inform the user of the successful creation and provide the path.
+> "I have successfully created the PRD with all <N> sections and <M> prototypes verified. You can find them here: <path>"
+
+## Guardrails
+
+**NEVER:**
+
+- Start writing PRD content before completing Step 2 (clarification)
+- Proceed without user confirmation on unclear items
+- Skip template sections "because they're obvious"
+- Generate prototype without verifying the PRD content first
+- Claim completion without verification checks
+
+**If you catch yourself doing any of these: STOP and restart the step.**
+
+**NO EXCUSE:**
+
+| Excuse | Reality |
+|--------|---------|
+| "Requirements are clear enough" | Gaps = incomplete PRD = wasted work |
+| "I can proceed without confirmation" | Unverified assumptions lead to rework |
+| "User will correct me later" | Clarification prevents 10x more work |
+| "This feature is simple" | Simple features still have hidden complexities |
+
+**If you catch yourself thinking any of these: STOP. Complete Step 2 first.**

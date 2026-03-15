@@ -25,17 +25,37 @@ Ask the user for the path to the test case document.
 
 ### 2. Analyze and Formulate Change Units
 
-This is the core analysis step. Create a list of self-contained "change descriptions" that will serve as the input for the generation step.
+This is the core analysis step. You must analyze the document's complexity and divide the work into self-contained "change descriptions".
 
 a. **Parse Documents**
 - Read the technical specification and test case documents.
 
-b. **Define Change Units and Formulate Descriptions**
+b. **Scope Check (MANDATORY)**
+
+Before defining change units, evaluate the scope:
+
+**If the technical document covers multiple independent subsystems:**
+- Suggest breaking into separate technical specs first
+- Each subsystem should produce working, testable software on its own
+- Only proceed with splitting if all parts are truly independent
+
+**Decision tree:**
+```
+Is the technical document complex (>10 major components)?
+  → YES: Consider if splitting into sub-specs first
+  → NO: Proceed to change unit analysis
+
+Do all components depend on each other?
+  → YES: Single OpenSpec change with multiple tasks
+  → NO: Multiple independent OpenSpec changes
+```
+
+c. **Define Change Units and Formulate Descriptions**
 - Divide the overall work into logically independent change units.
 - For each unit, create a **single, comprehensive description** that encapsulates its goal, combining the high-level goal, key implementation details, and acceptance criteria.
 > **Example**: *"This change is to add user authentication. It involves creating `/login` and `/logout` endpoints. Credentials must be verified against the user database. A successful login should return a JWT; a failed login must return a 401."*
 
-c. **Confirm the Plan with the User**
+d. **Confirm the Plan with the User**
 - Present the list of change units and ask for approval before proceeding.
 > "I have analyzed the documents and plan to create [N] changes... Should I proceed?"
 
@@ -49,7 +69,56 @@ After completing the procedure for one change, report its completion and move to
 
 ### 4. Final Output
 
-After the loop finishes, provide a final summary to the user.
-> "All change proposals have been created! You can find them in the `openspec/changes/` directory..."
->
-> To start implementation, pick a change and run `/opsx:apply`, or ask me to implement the first task." 
+After the loop finishes:
+
+1. **Verify all change proposals**:
+   Run `openspec status` to check the proposal's state:
+   ```bash
+   openspec status --change "<change-name>" --json
+   ```
+   Then, verify the following:
+   - **All artifacts are `done`**: In the JSON output, confirm that the `status` for every artifact is `done`.
+   - **Review `proposal.md` for Rationale and Scope**:
+      - It must explain **Why** the change is needed and **What Changes** it does.
+      - It should define the **Capabilities** and **Impact**.
+   - **Examine `design.md` for Technical Details**:
+      - It must include key implementation details like decisions, table designs or flowcharts.
+   - **Inspect `spec.md` for Comprehensive Scenarios**:
+      - It must include happy paths, boundary conditions, and error scenarios.
+   - **Validate `tasks.md` for Coverage and Atomicity**:
+      - Tasks must be independent and fully cover the requirements.
+
+2. **Check for dependencies**:
+   - Verify no circular dependencies between changes
+   - Ensure dependent changes are ordered correctly
+
+3. **Report with evidence**:
+   > "Created <N> OpenSpec change proposals:
+   > - <change-1>: <M> tasks
+   > - <change-2>: <L> tasks
+   >
+   > To start implementation, pick a change and use `spec-coder` skill."
+
+## Guardrails
+
+**NEVER:**
+
+- Skip Step 1 (Collect Information) - always read the documents first
+- Guess change boundaries without analyzing dependencies
+- Create a single "monolithic" change "for simplicity"
+- Proceed without user confirmation on the change unit plan
+- Generate proposals without following the reference procedure
+
+**If you catch yourself doing any of these: STOP and restart the step.**
+
+**NO EXCUSE:**
+
+| Excuse | Reality                                                              |
+|--------|----------------------------------------------------------------------|
+| "Tech document is too complex to split" | Complex docs need MORE splitting, not less                           |
+| "All features are interdependent" | Find the boundaries - most aren't truly coupled                      |
+| "No test cases, can't split" | Test cases help but aren't required - requirements define boundaries |
+| "One big change is easier" | Big changes = big risk = hard to review = slow to merge              |
+| "I'll skip the analysis and guess" | Wrong boundaries = failed implementation = 10x rework                           |
+
+**If you catch yourself thinking any of these: STOP and do proper analysis.**
