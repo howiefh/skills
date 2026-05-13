@@ -39,6 +39,7 @@ This is a loop driven by the `openspec status` command. You will repeat these st
      - **Understand Constraints**: Review the `context` and `rules` fields. These are **constraints for you, not content for the file**. Do not copy them.
      - **Gather Information**: Use the **comprehensive description** for this change unit and the content of any **dependency artifacts**.
      - **Fill the Template**: Populate the template by synthesizing your information while adhering to all instructions and constraints.
+     - **Specifics for `design.md`**: It MUST include concrete details that can guide development work, such as table creation statements, pseudocode for workflows, and key technical decisions. To prevent `design.md` from becoming too large, table creation statements and pseudocode can reference external files within the change directory.
 
    d.  **Write the File**: Write the final content to the `outputPath`.
 

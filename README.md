@@ -1,6 +1,6 @@
-# TaoTechne
+# TechSkills
 
-TaoTechne 是一个 AI 辅助开发技能集合项目，专注于为 AI 助手提供标准化的开发能力（Skills）和规范。通过 OpenSpec 规范化编码流程，并提供一系列可复用的 Skills 来提升产研效率。
+TechSkills 是一个 AI 辅助开发技能集合项目，专注于为 AI 助手提供标准化的开发能力（Skills）和规范。通过 OpenSpec 规范化编码流程，并提供一系列可复用的 Skills 来提升产研效率。
 
 ## 项目概述
 
